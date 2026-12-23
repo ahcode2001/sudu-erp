@@ -1,0 +1,21 @@
+{
+  "name": "sudu-ai-production-order-backend",
+  "version": "1.0.0",
+  "description": "RESTful Production Order API for SuDu AI ERP",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "helmet": "^8.0.0",
+    "sql.js": "^1.10.3",
+    "zod": "^3.23.8"
+  }
+}
