@@ -1,0 +1,4 @@
+cd D:\Users\Amos\Desktop\M-Plan\Website\Test
+git add vercel.json
+git commit -m "Add Vercel monorepo routing config"
+git push
