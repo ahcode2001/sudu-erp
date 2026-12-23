@@ -2,10 +2,20 @@
 
 A full-stack **Production Order Dashboard** built with **Vue.js 3 (Pinia + Vite)** and **Node.js (Express + SQLite via `sql.js`)**. Designed to track, filter, search, create, and update manufacturing production orders in real time.
 
-## Live Demo
+## Screenshots
 
-* **Frontend (Vercel):** `https://sudu-erp.vercel.app`
-* **Backend API (Render):** `https://sudu-erp.onrender.com`
+### Dashboard UI
+![SuDu ERP Dashboard 1](./screenshots/sudu1.png)
+![SuDu ERP Dashboard 2](./screenshots/sudu2.png)
+
+### Testing & Verification
+| Test 1 | Test 2 |
+| :---: | :---: |
+| ![SuDu ERP Test 1](./screenshots/suduTest1.png) | ![SuDu ERP Test 2](./screenshots/suduTest2.png) |
+
+| Test 3 | Test 4 |
+| :---: | :---: |
+| ![SuDu ERP Test 3](./screenshots/suduTest3.png) | ![SuDu ERP Test 4](./screenshots/suduTest4.png) |
 
 > **Note:** The Render free tier spins down after inactivity, so the first API request after a period of idle time may take ~30–50 seconds to wake up.
 
