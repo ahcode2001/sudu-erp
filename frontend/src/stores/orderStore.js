@@ -3,6 +3,8 @@ import { ref, computed } from 'vue';
 
 export const ORDER_STATUSES = ['Pending', 'In Progress', 'Completed'];
 
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
 function getLocalIsoDate(offsetDays = 0) {
   const date = new Date();
   date.setDate(date.getDate() + offsetDays);
@@ -38,7 +40,7 @@ export const useOrdersStore = defineStore('orders', () => {
     loading.value = true;
     error.value = '';
     try {
-      const res = await fetch('/api/orders?limit=100');
+      const res = await fetch(`${API_BASE}/api/orders?limit=100`);
       const json = await res.json();
       if (!res.ok) throw new Error(json?.error?.message || 'Failed to load orders.');
       orders.value = json.data;
@@ -53,7 +55,7 @@ export const useOrdersStore = defineStore('orders', () => {
   async function createOrder(payload) {
     error.value = '';
     try {
-      const res = await fetch('/api/orders', {
+      const res = await fetch(`${API_BASE}/api/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -75,7 +77,7 @@ export const useOrdersStore = defineStore('orders', () => {
   async function updateOrderStatus(orderId, nextStatus) {
     error.value = '';
     try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(orderId)}`, {
+      const res = await fetch(`${API_BASE}/api/orders/${encodeURIComponent(orderId)}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: nextStatus }),
